@@ -1,0 +1,19 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.10"
+dependencies = [
+    "aiofiles>=25.1.0",
+    "fastapi>=0.135.1",
+    "fuzzywuzzy>=0.18.0",
+    "langchain>=1.2.13",
+    "langchain-core>=1.2.20",
+    "langchain-google-genai>=4.2.1",
+    "pillow>=12.1.1",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.2",
+    "python-levenshtein>=0.27.3",
+    "python-multipart>=0.0.22",
+    "uvicorn>=0.42.0",
+]

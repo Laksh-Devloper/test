@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered conversational tenant application. Chat with our agent to fill your rental application.">
+    <title>AI Assistant | Tenant Application</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="bg-particles">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🏠</div>
+                    <div class="logo-text">Tenant<span>Apply</span></div>
+                </a>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="chat.html" class="nav-link active">AI Chat</a>
+                    <a href="form.html" class="nav-link">Form</a>
+                    <a href="documents.html" class="nav-link">Documents</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="chat-layout">
+                <!-- Sidebar -->
+                <aside class="chat-sidebar">
+                    <div class="sidebar-title">Progress</div>
+                    <div id="progressTracker">
+                        <div class="progress-item" id="prog-personal">
+                            <div class="progress-dot active"></div>
+                            <span class="progress-label">Personal Info</span>
+                        </div>
+                        <div class="progress-item" id="prog-employment">
+                            <div class="progress-dot"></div>
+                            <span class="progress-label">Employment</span>
+                        </div>
+                        <div class="progress-item" id="prog-children">
+                            <div class="progress-dot"></div>
+                            <span class="progress-label">Dependents</span>
+                        </div>
+                        <div class="progress-item" id="prog-financial">
+                            <div class="progress-dot"></div>
+                            <span class="progress-label">Financial</span>
+                        </div>
+                        <div class="progress-item" id="prog-references">
+                            <div class="progress-dot"></div>
+                            <span class="progress-label">References</span>
+                        </div>
+                        <div class="progress-item" id="prog-documents">
+                            <div class="progress-dot"></div>
+                            <span class="progress-label">Documents</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Chat Main -->
+                <div class="chat-main">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be injected here -->
+                    </div>
+                    <div class="chat-input-area" style="flex-direction: column;">
+                        <!-- Inline Document Type Selector (hidden by default) -->
+                        <div id="chatDocTypeSelector" style="display: none; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; margin-bottom: 12px; align-items: center; gap: 12px; width: 100%;">
+                            <label style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">Doc Type:</label>
+                            <select id="chatDocType" class="form-control" style="padding: 6px; font-size: 13px; margin: 0; min-height: unset;">
+                                <option value="pay_stub">💰 Pay Stub</option>
+                                <option value="birth_certificate">📜 Birth Certificate</option>
+                                <option value="drivers_license">🪪 ID / License</option>
+                                <option value="employment_letter">📋 Employment Letter</option>
+                                <option value="bank_statement">🏦 Bank Statement</option>
+                                <option value="tax_return">📊 Tax Return</option>
+                            </select>
+                            <input type="file" id="chatFileInput" accept="image/*,.pdf" style="display: none;">
+                            <button class="btn btn-secondary" style="font-size: 12px; padding: 6px 12px;" onclick="document.getElementById('chatFileInput').click()">Browse File...</button>
+                            <button class="btn btn-icon" style="background: transparent; color: var(--text-muted); font-size: 16px;" onclick="document.getElementById('chatDocTypeSelector').style.display='none'">✕</button>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; width: 100%;">
+                            <button class="btn btn-icon" style="background: rgba(255,255,255,0.1);" title="Attach Document" onclick="document.getElementById('chatDocTypeSelector').style.display='flex'">
+                                📎
+                            </button>
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." autocomplete="off">
+                            <button class="btn btn-primary btn-icon" id="sendBtn" title="Send message">
+                                ➤
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

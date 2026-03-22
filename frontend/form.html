@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traditional multi-step tenant application form with organized categories.">
+    <title>Application Form | Tenant Application</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="bg-particles">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🏠</div>
+                    <div class="logo-text">Tenant<span>Apply</span></div>
+                </a>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="chat.html" class="nav-link">AI Chat</a>
+                    <a href="form.html" class="nav-link active">Form</a>
+                    <a href="documents.html" class="nav-link">Documents</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="form-layout">
+                <!-- Stepper -->
+                <div class="form-stepper" id="formStepper">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Personal</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Employment</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Dependents</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Financial</div>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-label">References</div>
+                    </div>
+                    <div class="step" data-step="6">
+                        <div class="step-number">6</div>
+                        <div class="step-label">Documents</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Info -->
+                <div class="form-section active" id="section-1">
+                    <h2>👤 Personal Information</h2>
+                    <p class="section-desc">Please provide your basic personal details as they appear on your government-issued ID.</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full_name">Full Legal Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="full_name" placeholder="John Michael Smith" required>
+                            <span class="error-message" id="err-full_name"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth <span class="required">*</span></label>
+                            <input type="date" class="form-control" id="date_of_birth" required>
+                            <span class="error-message" id="err-date_of_birth"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="ssn_last_four">Last 4 of SSN <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="ssn_last_four" placeholder="1234" maxlength="4" required>
+                            <span class="error-message" id="err-ssn_last_four"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phone" placeholder="(555) 123-4567" required>
+                            <span class="error-message" id="err-phone"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                            <span class="error-message" id="err-email"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="marital_status">Marital Status</label>
+                            <select class="form-control" id="marital_status">
+                                <option value="single">Single</option>
+                                <option value="married">Married</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="widowed">Widowed</option>
+                                <option value="separated">Separated</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="current_address">Current Address <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="current_address" placeholder="123 Main St, Apt 4B, New York, NY 10001" required>
+                            <span class="error-message" id="err-current_address"></span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div></div>
+                        <button class="btn btn-primary" onclick="nextStep(1)">Next: Employment →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Employment Info -->
+                <div class="form-section" id="section-2">
+                    <h2>💼 Employment Information</h2>
+                    <p class="section-desc">Tell us about your current employment and income.</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="employment_type">Employment Type <span class="required">*</span></label>
+                            <select class="form-control" id="employment_type" onchange="toggleEmploymentFields()" required>
+                                <option value="">Select...</option>
+                                <option value="employed">Employed</option>
+                                <option value="self_employed">Self-Employed</option>
+                                <option value="business_owner">Business Owner</option>
+                                <option value="retired">Retired</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="student">Student</option>
+                            </select>
+                            <span class="error-message" id="err-employment_type"></span>
+                        </div>
+                        <div class="form-group conditional-emp" style="display: none;">
+                            <label for="employer_name">Employer / Business Name</label>
+                            <input type="text" class="form-control" id="employer_name" placeholder="Acme Corporation">
+                            <span class="error-message" id="err-employer_name"></span>
+                        </div>
+                        <div class="form-group conditional-emp" style="display: none;">
+                            <label for="job_title">Job Title / Position</label>
+                            <input type="text" class="form-control" id="job_title" placeholder="Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label for="monthly_income">Monthly Gross Income (USD) <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="monthly_income" placeholder="5000" min="0" step="100" required>
+                            <span class="error-message" id="err-monthly_income"></span>
+                        </div>
+                        <div class="form-group conditional-emp" style="display: none;">
+                            <label for="years_employed">Years at Current Employer</label>
+                            <input type="number" class="form-control" id="years_employed" placeholder="3" min="0">
+                        </div>
+                        <div class="form-group conditional-emp" style="display: none;">
+                            <label for="employer_phone">Employer Phone</label>
+                            <input type="tel" class="form-control" id="employer_phone" placeholder="(555) 987-6543">
+                        </div>
+                        <div class="form-group full-width conditional-emp" style="display: none;">
+                            <label for="employer_address">Employer Address</label>
+                            <input type="text" class="form-control" id="employer_address" placeholder="456 Corporate Blvd, Suite 100">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(2)">Next: Dependents →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Children / Dependents -->
+                <div class="form-section" id="section-3">
+                    <h2>👶 Children & Dependents</h2>
+                    <p class="section-desc">List any children or dependents who will be living in the unit. Leave empty if none.</p>
+                    <div class="children-list" id="childrenList">
+                        <!-- Dynamic child entries go here -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="addChild()" style="margin-top: 16px;">
+                        + Add Child / Dependent
+                    </button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(3)">Next: Financial →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Financial Info -->
+                <div class="form-section" id="section-4">
+                    <h2>💰 Financial Information</h2>
+                    <p class="section-desc">Help us understand your financial situation and rental budget.</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="monthly_rent_budget">Monthly Rent Budget (USD) <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="monthly_rent_budget" placeholder="2000" min="0" step="50" required>
+                            <span class="error-message" id="err-monthly_rent_budget"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="credit_score_range">Credit Score Range</label>
+                            <select class="form-control" id="credit_score_range">
+                                <option value="">Prefer not to say</option>
+                                <option value="excellent">Excellent (750+)</option>
+                                <option value="good">Good (700-749)</option>
+                                <option value="fair">Fair (650-699)</option>
+                                <option value="poor">Below 650</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="has_bankruptcy">Ever Filed for Bankruptcy?</label>
+                            <select class="form-control" id="has_bankruptcy">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="has_eviction">Ever Been Evicted?</label>
+                            <select class="form-control" id="has_eviction">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="additional_income">Additional Monthly Income (USD)</label>
+                            <input type="number" class="form-control" id="additional_income" placeholder="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="additional_income_source">Source of Additional Income</label>
+                            <input type="text" class="form-control" id="additional_income_source" placeholder="Freelance, investments, etc.">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(4)">Next: References →</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: References -->
+                <div class="form-section" id="section-5">
+                    <h2>📋 References</h2>
+                    <p class="section-desc">Provide at least one reference (landlord, employer, or personal).</p>
+                    <div class="references-list" id="referencesList">
+                        <!-- Dynamic reference entries -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="addReference()" style="margin-top: 16px;">
+                        + Add Reference
+                    </button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(5)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(5)">Next: Documents →</button>
+                    </div>
+                </div>
+
+                <!-- Step 6: Documents & AI Verification -->
+                <div class="form-section" id="section-6">
+                    <h2>📄 Documents & AI Verification</h2>
+                    <p class="section-desc">Upload your supporting documents. Our AI will extract data and verify it matches your application — applicant name, employer, children, guardians, etc.</p>
+
+                    <!-- Document Upload Checklist -->
+                    <div class="documents-checklist">
+                        <!-- ID -->
+                        <div class="doc-upload-row" id="row_drivers_license">
+                            <div class="doc-row-info">
+                                <h4>🪪 Government Issued ID <span class="required">*</span></h4>
+                                <p>Driver's license, state ID, or passport</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUpload('drivers_license')">Upload ID</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Proof of Income -->
+                        <div class="doc-upload-row" id="row_pay_stub">
+                            <div class="doc-row-info">
+                                <h4>💰 Proof of Income <span class="required">*</span></h4>
+                                <p>Recent pay stub (or tax return/bank statement for self-employed)</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUpload('pay_stub')">Upload Income</button>
+                            </div>
+                        </div>
+
+                        <!-- Birth Certificate -->
+                        <div class="doc-upload-row" id="row_birth_certificate">
+                            <div class="doc-row-info">
+                                <h4>📜 Birth Certificate</h4>
+                                <p>Required if you listed dependents/children</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUpload('birth_certificate')">Upload Cert</button>
+                            </div>
+                        </div>
+
+                        <!-- Employment Letter -->
+                        <div class="doc-upload-row" id="row_employment_letter">
+                            <div class="doc-row-info">
+                                <h4>📋 Employment Letter</h4>
+                                <p>Optional verification from your employer</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUpload('employment_letter')">Upload Letter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden exact file input -->
+                    <input type="file" id="specificFileInput" accept="image/*,.pdf" style="display: none;">
+
+                    <!-- Upload progress -->
+                    <div id="formUploadProgress" style="display: none; margin-top: 16px; text-align: center;">
+                        <div class="spinner" style="margin: 0 auto 12px;"></div>
+                        <p style="font-size: 14px; color: var(--text-secondary);">🤖 AI is analyzing your document and verifying against your application...</p>
+                    </div>
+
+                    <!-- Uploaded docs list -->
+                    <div style="margin-top: 24px;">
+                        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Uploaded Documents</h3>
+                        <div class="doc-list" id="formDocList">
+                            <p style="color: var(--text-muted); font-size: 14px;" id="formNoDocsMsg">No documents uploaded yet. Upload paystubs, birth certificates, IDs, and employment letters for verification.</p>
+                        </div>
+                    </div>
+
+                    <!-- Inline Validation Results -->
+                    <div id="formValidationResults" style="display: none; margin-top: 24px;">
+                        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">🔍 AI Verification Results</h3>
+                        <div id="formValidationCards"></div>
+                    </div>
+
+                    <div class="form-actions" style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+                        <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                            <button class="btn btn-secondary" onclick="prevStep(6)">← Back</button>
+                            <button class="btn btn-success" id="submitFormBtn" onclick="submitForm()" disabled>
+                                ✓ Submit Application
+                            </button>
+                        </div>
+                        <span id="submitFormHelper" style="font-size: 12px; color: var(--text-muted);">Please upload ID and Proof of Income to enable submission.</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mini Chatbot for Form Help (Popup) -->
+    <div class="form-helper-bot" id="formHelperBot">
+        <button class="helper-btn" id="helperToggleBtn" onclick="toggleHelperChat()">❓ Need Help?</button>
+        <div class="helper-window" id="helperWindow" style="display: none;">
+            <div class="helper-header">
+                <h4>Form Assistant</h4>
+                <button onclick="toggleHelperChat()" style="background: none; border: none; color: white; cursor: pointer; font-size: 16px;">✕</button>
+            </div>
+            <div class="helper-messages" id="helperMessages">
+                <div class="message assistant" style="padding: 12px; margin: 8px; border-radius: 8px; background: rgba(56, 189, 248, 0.1); font-size: 13px;">
+                    <strong>AI Assistant</strong><br>
+                    Hi! Which field are you having trouble with? 
+                </div>
+            </div>
+            <div class="helper-input-area">
+                <input type="text" id="helperInput" placeholder="E.g., What if I'm a student?" autocomplete="off">
+                <button class="btn btn-primary" id="helperSendBtn" onclick="sendHelperMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>

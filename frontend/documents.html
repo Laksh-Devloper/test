@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload and verify your supporting documents for the tenant application.">
+    <title>Documents | Tenant Application</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="bg-particles">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🏠</div>
+                    <div class="logo-text">Tenant<span>Apply</span></div>
+                </a>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="chat.html" class="nav-link">AI Chat</a>
+                    <a href="form.html" class="nav-link">Form</a>
+                    <a href="documents.html" class="nav-link active">Documents</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="form-layout">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">📄 Upload Documents</h1>
+                    <p style="color: var(--text-secondary); font-size: 16px;">Upload your supporting documents for AI-powered verification.</p>
+                </div>
+
+                <!-- No session warning -->
+                <div id="noSessionWarning" class="validation-card" style="display: none;">
+                    <div class="validation-header">
+                        <div class="validation-icon fail">⚠️</div>
+                        <div>
+                            <div class="validation-title">No Active Session</div>
+                            <div class="validation-subtitle">Please start by filling out your application first.</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <a href="index.html" class="btn btn-primary">Start Application</a>
+                    </div>
+                </div>
+
+                <!-- Upload section -->
+                <div id="uploadSection" style="display: none;">
+                    <!-- Document Upload Checklist -->
+                    <div class="documents-checklist">
+                        <!-- ID -->
+                        <div class="doc-upload-row" id="row_drivers_license_doc">
+                            <div class="doc-row-info">
+                                <h4>🪪 Government Issued ID <span class="required">*</span></h4>
+                                <p>Driver's license, state ID, or passport</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUploadDoc('drivers_license')">Upload ID</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Proof of Income -->
+                        <div class="doc-upload-row" id="row_pay_stub_doc">
+                            <div class="doc-row-info">
+                                <h4>💰 Proof of Income <span class="required">*</span></h4>
+                                <p>Recent pay stub (or tax return/bank statement for self-employed)</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUploadDoc('pay_stub')">Upload Income</button>
+                            </div>
+                        </div>
+
+                        <!-- Birth Certificate -->
+                        <div class="doc-upload-row" id="row_birth_certificate_doc">
+                            <div class="doc-row-info">
+                                <h4>📜 Birth Certificate</h4>
+                                <p>Required if you listed dependents/children</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUploadDoc('birth_certificate')">Upload Cert</button>
+                            </div>
+                        </div>
+
+                        <!-- Employment Letter -->
+                        <div class="doc-upload-row" id="row_employment_letter_doc">
+                            <div class="doc-row-info">
+                                <h4>📋 Employment Letter</h4>
+                                <p>Optional verification from your employer</p>
+                            </div>
+                            <div class="doc-row-action">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSpecificUploadDoc('employment_letter')">Upload Letter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden exact file input -->
+                    <input type="file" id="specificFileInputDoc" accept="image/*,.pdf" style="display: none;">
+
+                    <!-- Upload progress -->
+                    <div id="uploadProgress" style="display: none; margin-top: 16px; text-align: center;">
+                        <div class="spinner" style="margin: 0 auto 12px;"></div>
+                        <p style="font-size: 14px; color: var(--text-secondary);">Analyzing document with AI...</p>
+                    </div>
+
+                    <!-- Uploaded documents list -->
+                    <div style="margin-top: 32px;">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">Uploaded Documents</h3>
+                        <div class="doc-list" id="docList">
+                            <p style="color: var(--text-muted); font-size: 14px;" id="noDocsMsg">No documents uploaded yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Validation button -->
+                    <div style="margin-top: 32px; text-align: center;" id="validationSection">
+                        <button class="btn btn-success" id="runValidationBtn" onclick="runValidation()" disabled>
+                            ✓ Run Cross-Field Validation
+                        </button>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">
+                            Upload at least one document to enable validation.
+                        </p>
+                    </div>
+
+                    <!-- Validation results -->
+                    <div id="validationResults" style="display: none; margin-top: 32px;">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">Validation Results</h3>
+                        <div id="validationCards"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/documents.js"></script>
+</body>
+</html>
