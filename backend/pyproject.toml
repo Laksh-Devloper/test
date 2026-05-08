@@ -14,6 +14,6 @@ dependencies = [
     "pydantic>=2.12.5",
     "python-dotenv>=1.2.2",
     "python-levenshtein>=0.27.3",
-    "python-multipart>=0.0.22",
+    "python-multipart>=0.0.27",
     "uvicorn>=0.42.0",
 ]
